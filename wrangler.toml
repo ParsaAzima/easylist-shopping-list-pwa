@@ -1,23 +1,20 @@
-# EasyList — Cloudflare Pages configuration
-# Docs: https://developers.cloudflare.com/pages/configuration/
+# EasyList — Cloudflare configuration
+# Docs: https://developers.cloudflare.com/workers/static-assets/
 #
-# When deploying through the Cloudflare dashboard (Git integration), use:
-#   Build command:         npm run build
-#   Build output directory: dist
-# This file is used by Wrangler for local development / direct deploys:
-#   npx wrangler pages dev dist
-#   npx wrangler pages deploy dist
+# Cloudflare Pages now runs on Workers. New classic Pages projects can no
+# longer be created via the API (error 8000000), so this project deploys
+# its dist/ output as Workers Static Assets:
 #
-# The [assets] section below additionally makes the default dashboard
-# deploy command (`npx wrangler deploy`, used by Workers Builds) work:
-# it deploys the same dist/ folder as Workers static assets.
-# If your dashboard project is a pure Pages project, you can instead set
-# the Deploy command to `npx wrangler pages deploy dist` (or leave the
-# build output directory set and no deploy command).
+#   Local / direct deploy:
+#     npm run build
+#     npx wrangler deploy
+#
+#   Dashboard Git builds (Workers Builds):
+#     Build command:  npm run build
+#     Deploy command: npx wrangler deploy
 
 name = "easylist-shopping-list-pwa"
 compatibility_date = "2025-09-23"
-pages_build_output_dir = "dist"
 
 [assets]
 directory = "./dist"

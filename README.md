@@ -49,44 +49,43 @@ npm run dev
 
 > نکته: Service Worker فقط در حالت production فعال است؛ برای تست آفلاین، ابتدا `npm run build` بگیرید و بعد `npm run preview` را اجرا کنید.
 
-## دیپلوی روی Cloudflare Pages
+## دیپلوی روی Cloudflare
 
-این پروژه برای Cloudflare Pages آماده شده است (`wrangler.toml`، `public/_headers` و `public/_redirects` در ریپو موجودند).
+نسخه زنده: **https://easylist-shopping-list-pwa.parsaazima489.workers.dev**
 
-### روش ۱ — اتصال به GitHub (پیشنهادی)
+> نکته: در نسخه‌های جدید Cloudflare، Pages روی Workers اجرا می‌شود و ساخت پروژه Pages کلاسیک از طریق API دیگر ممکن نیست (خطای 8000000). به همین دلیل این پروژه خروجی `dist` را به‌صورت **Workers Static Assets** دیپلوی می‌کند (`wrangler.toml` + `public/_headers` در ریپو موجودند). فال‌بک SPA هم با `not_found_handling = "single-page-application"` انجام می‌شود.
 
-1. ریپو را روی GitHub پوش کنید (بخش بعدی).
-2. وارد [داشبورد Cloudflare](https://dash.cloudflare.com) شوید و به **Workers & Pages → Create → Pages → Connect to Git** بروید.
-3. ریپوی GitHub را انتخاب کنید و تنظیمات بیلد را این‌طور وارد کنید:
-
-   | تنظیم | مقدار |
-   | --- | --- |
-   | Framework preset | Vite |
-   | Build command | `npm run build` |
-   | Build output directory | `dist` |
-   | Root directory | `/` |
-
-4. متغیر محیطی `NODE_VERSION=22` را هم در بخش Environment variables بیفزایید (یا به `.nvmrc` تکیه کنید).
-5. روی **Save and Deploy** کلیک کنید. از این به بعد هر push روی `main` به‌صورت خودکار دیپلوی می‌شود و برای هر Pull Request یک آدرس preview جدا ساخته می‌شود.
-
-### روش ۲ — دیپلوی مستقیم با Wrangler
+### روش ۱ — دیپلوی مستقیم با Wrangler
 
 ```bash
 npm install
 npm run build
 npx wrangler login          # یک‌بار، برای ورود به حساب Cloudflare
-npx wrangler pages deploy dist --project-name easylist-shopping-list-pwa
+npx wrangler deploy
 ```
 
 برای اجرای محلی دقیقاً با محیط Cloudflare:
 
 ```bash
-npx wrangler pages dev dist
+npx wrangler dev
 ```
+
+### روش ۲ — اتصال به GitHub در داشبورد (Workers Builds)
+
+1. وارد [داشبورد Cloudflare](https://dash.cloudflare.com) شوید و از **Workers & Pages → Create** یک Worker را به ریپوی GitHub این پروژه وصل کنید.
+2. تنظیمات بیلد را این‌طور وارد کنید:
+
+   | تنظیم | مقدار |
+   | --- | --- |
+   | Build command | `npm run build` |
+   | Deploy command | `npx wrangler deploy` |
+   | Root directory | `/` |
+
+3. متغیر محیطی `NODE_VERSION=22` را هم در بخش Environment variables بیفزایید (یا به `.nvmrc` تکیه کنید).
 
 ### هدرهای کش و امنیت
 
-فایل `public/_headers` روی Cloudflare Pages اعمال می‌شود:
+فایل `public/_headers` روی Cloudflare اعمال می‌شود:
 
 - `/index.html` و `/sw.js` همیشه `must-revalidate` هستند تا کاربرها سریع نسخه جدید را بگیرند.
 - فونت‌ها و آیکن‌ها `immutable` با کش یک‌ساله کش می‌شوند؛ اگر این فایل‌ها را عوض کردید، نامشان را هم عوض کنید یا نسخه کش Service Worker را در `public/sw.js` بالا ببرید.
@@ -123,8 +122,8 @@ public/
   manifest.webmanifest
   fonts/            فونت وزیرمتن
   icons/            آیکن‌های PWA
-  _headers          هدرهای Cloudflare Pages
-  _redirects        فال‌بک SPA
+  _headers          هدرهای Cloudflare
+  _redirects        (بدون قاعده؛ فال‌بک SPA با wrangler.toml است)
 ```
 
 ## مجوز

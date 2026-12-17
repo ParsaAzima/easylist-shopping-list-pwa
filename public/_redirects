@@ -1,5 +1,5 @@
-# SPA fallback for Cloudflare Pages — serve the app shell for unknown paths.
-# (The app currently uses HashRouter, so this is a safety net for direct
-#  links / future BrowserRouter migration. Existing static files such as
-#  /sw.js, /fonts/* and /icons/* are still served directly.)
-/*    /index.html    200
+# Intentionally no rewrite rules here.
+# SPA fallback is handled by Workers Static Assets via
+# `not_found_handling = "single-page-application"` in wrangler.toml.
+# (A `/* /index.html 200` rule loops forever on Workers Assets — error 100324.)
+# The app uses HashRouter, so no server-side fallback is required either.
