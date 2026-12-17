@@ -2,7 +2,13 @@
 
 # ایزی‌لیست | EasyList
 
+[![CI](https://github.com/ParsaAzima/easylist-shopping-list-pwa/actions/workflows/ci.yml/badge.svg)](https://github.com/ParsaAzima/easylist-shopping-list-pwa/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PWA](https://img.shields.io/badge/PWA-installable-315C4C)](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps)
+
 مدیریت ساده و آفلاین لیست خرید — یک PWA فارسی، راست‌چین و موبایل‌محور که بدون سرور و بدون نیاز به اینترنت کار می‌کند. همه داده‌ها روی همان دستگاه کاربر (IndexedDB) ذخیره می‌شوند.
+
+> **EasyList** — an offline-first, Persian (RTL) shopping-list PWA built with React, Vite and Tailwind CSS. All data stays on-device in IndexedDB; no account, no server, works fully offline after the first load.
 
 ## ویژگی‌ها
 

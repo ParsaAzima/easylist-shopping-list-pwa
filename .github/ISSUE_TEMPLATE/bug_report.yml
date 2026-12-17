@@ -1,0 +1,27 @@
+name: گزارش باگ | Bug Report
+description: مشکلی در ایزی‌لیست پیدا کرده‌اید؟ اینجا گزارش دهید.
+labels: ["bug"]
+body:
+  - type: textarea
+    attributes:
+      label: شرح مشکل | Description
+      description: مشکل را دقیق و با مراحل بازتولید بنویسید.
+      placeholder: |
+        ۱. ...
+        ۲. ...
+      validations:
+        required: true
+  - type: textarea
+    attributes:
+      label: رفتار مورد انتظار | Expected behavior
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: محیط | Environment
+      description: دستگاه، مرورگر و نسخه برنامه (مثلاً Android + Chrome، یا iOS + Safari).
+      placeholder: "Android 14 / Chrome 130"
+  - type: textarea
+    attributes:
+      label: جزئیات اضافه | Additional context
+      placeholder: اسکرین‌شات یا پیام خطا (بدون اطلاعات شخصی / داده‌های لیست خرید)

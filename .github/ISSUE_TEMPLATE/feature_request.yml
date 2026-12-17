@@ -1,0 +1,22 @@
+name: پیشنهاد فیچر | Feature Request
+description: ایده‌ای برای بهبود ایزی‌لیست دارید؟ پیشنهاد دهید.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    attributes:
+      label: مسئله یا سناریو | Problem or scenario
+      description: چه کاری الان سخت یا غیرممکن است؟
+      validations:
+        required: true
+  - type: textarea
+    attributes:
+      label: راه‌حل پیشنهادی | Proposed solution
+      description: ایده‌تان را شرح دهید.
+      validations:
+        required: true
+  - type: textarea
+    attributes:
+      label: گزینه‌های جایگزین | Alternatives considered
+  - type: textarea
+    attributes:
+      label: توضیح اضافه | Additional context
