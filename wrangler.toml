@@ -1,0 +1,13 @@
+# EasyList — Cloudflare Pages configuration
+# Docs: https://developers.cloudflare.com/pages/configuration/
+#
+# When deploying through the Cloudflare dashboard (Git integration), use:
+#   Build command:         npm run build
+#   Build output directory: dist
+# This file is used by Wrangler for local development / direct deploys:
+#   npx wrangler pages dev dist
+#   npx wrangler pages deploy dist
+
+name = "easylist-shopping-list-pwa"
+compatibility_date = "2025-09-23"
+pages_build_output_dir = "dist"

@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Self-hosted Vazirmatn (works fully offline) ---------- */
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    url("/fonts/Vazirmatn-Regular.woff2") format("woff2"),
+    url("/fonts/Vazirmatn-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src:
+    url("/fonts/Vazirmatn-Medium.woff2") format("woff2"),
+    url("/fonts/Vazirmatn-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    url("/fonts/Vazirmatn-Bold.woff2") format("woff2"),
+    url("/fonts/Vazirmatn-Bold.ttf") format("truetype");
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #f0f0ec;
+  --ink: #20211f;
+  --muted: #6f706b;
+  --accent: #315c4c;
+  --accent-strong: #26493c;
+  --accent-soft: #e9f0eb;
+  --border: #e8e8e3;
+  --success: #3d805b;
+  --danger: #c34f4f;
+  --danger-soft: #f9ecec;
+  --overlay: rgba(32, 33, 31, 0.45);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #161714;
+  --surface: #22231f;
+  --surface-2: #2b2c27;
+  --ink: #f1f1ea;
+  --muted: #a9aaa1;
+  --accent: #7fb89e;
+  --accent-strong: #9ccdb6;
+  --accent-soft: #26332c;
+  --border: #35362f;
+  --success: #6fbf94;
+  --danger: #e08a8a;
+  --danger-soft: #3a2626;
+  --overlay: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--border);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+}
+
+/* ---------- Font-size accessibility scaling ---------- */
+html[data-font-size="normal"] {
+  font-size: 16px;
+}
+html[data-font-size="large"] {
+  font-size: 18px;
+}
+html[data-font-size="xl"] {
+  font-size: 20px;
+}
+
+/* ---------- Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+/* Visible, consistent keyboard focus */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Persian numerals keep tabular alignment where needed */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars for chip rows but keep scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Bottom sheet entrance — subtle, purposeful */
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.sheet-enter {
+  animation: sheet-up 180ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-enter {
+  animation: fade-in 150ms ease-out;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sheet-enter,
+  .fade-enter {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
