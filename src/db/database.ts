@@ -19,6 +19,17 @@ export class EasyListDB extends Dexie {
       categories: "id, sortOrder",
       meta: "key",
     });
+    // v2: add the missing `createdAt` index on frequentItems.
+    // loadAll() sorts frequent items via orderBy("createdAt"), which Dexie
+    // rejects with a SchemaError when the key path is not indexed.
+    // Existing v1 databases migrate automatically and keep their data.
+    this.version(2).stores({
+      lists: "id, updatedAt",
+      items: "id, listId, categoryId, isPurchared",
+      frequentItems: "id, categoryId, createdAt",
+      categories: "id, sortOrder",
+      meta: "key",
+    });
   }
 }
 

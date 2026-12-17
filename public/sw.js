@@ -1,5 +1,5 @@
 /* EasyList service worker — offline-first app shell */
-const CACHE_NAME = "easylist-v1";
+const CACHE_NAME = "easylist-v2";
 const CORE_ASSETS = [
   "/",
   "/index.html",
